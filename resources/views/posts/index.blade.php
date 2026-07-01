@@ -3,25 +3,27 @@
 @section('content')
 
     <!-- Verifica se existem músicas cadastradas -->
-    <div class="card">
-        <h2>Criar Novo Post</h2>
-    
-        <form action="{{ route('posts.store') }}" method="POST">
-            @csrf
-    
-            <div class="form-group">
-                <label for="conteudo">O que você está pensando?</label>
-                <textarea name="conteudo" id="conteudo" rows="5" placeholder="Escreva seu post aqui..." required>{{ old('conteudo') }}</textarea>
-                
-                @error('conteudo')
-                    <div class="error">{{ $message }}</div>
-                @enderror
-            </div>
-    
-            <button type="submit">Publicar Post</button>
-            <a href="{{ route('posts.index') }}" class="btn-cancelar">Cancelar</a>
-        </form>
-    </div>
+    @if(auth()->check())
+        <div class="card">
+            <h2>Criar Novo Post</h2>
+        
+            <form action="{{ route('posts.store') }}" method="POST">
+                @csrf
+        
+                <div class="form-group">
+                    <label for="conteudo">O que você está pensando?</label>
+                    <textarea name="conteudo" id="conteudo" rows="5" placeholder="Escreva seu post aqui..." required>{{ old('conteudo') }}</textarea>
+                    
+                    @error('conteudo')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
+                </div>
+        
+                <button type="submit">Publicar Post</button>
+                <a href="{{ route('posts.index') }}" class="btn-cancelar">Cancelar</a>
+            </form>
+        </div>
+    @endif
 
     @if ($posts->isEmpty())
         <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); padding: 40px; text-align: center; border-radius: 12px; margin-top: 20px;">
@@ -54,14 +56,8 @@
                                     </form>
                                     <a href="{{ route('posts.edit', $post) }}">Editar</a>
                                 @endif
-                                @forelse ($post->comentarios as $comentario)
-                                    
-                                @empty
-  
-                                @endforelse 
-                                @else
-                                    <span style="color: var(--text-muted);">Sem Álbum</span>
-                                @endif
+
+                          
                             </div>
                         </div>
                     </div>
