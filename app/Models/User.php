@@ -38,13 +38,18 @@ class User extends Authenticatable
     }
 
     /**
-     * Define o relacionamento de 1 para Muitos (1:N).
-     * Um usuário possui vários posts cadastrados.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     * Um usuário possui vários posts.
      */
     public function posts()
     {
         return $this->hasMany(Post::class);
+    }
+
+    /**
+     * Um usuário possui vários comentários.
+     */
+    public function comentarios()
+    {
+        return $this->hasMany(Comentario::class);
     }
 }
